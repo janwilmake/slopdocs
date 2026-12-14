@@ -1,37 +1,31 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
-
-# Documentation project instructions
+# Slopdocs documentation: instructions for agents
 
 ## About this project
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+- These are the docs for [Slopdocs](https://slopdocs.com), a host for Mintlify-compatible docs with agent features (llms.txt, Markdown pages, skill.md, an MCP server).
+- The site is published by Slopdocs itself at https://slopdocs.slopdocs.com, from the `main` branch.
+- Pages are MDX files with YAML frontmatter. Configuration lives in `docs.json` (Mintlify format).
+- Every new page must be added to `navigation` in `docs.json`, or it won't show in the sidebar.
+- Only use components listed on `build/components.mdx`. Slopdocs renders those; others may not.
+- To read the live docs as text: https://slopdocs.slopdocs.com/llms-full.txt, or connect the MCP server at https://slopdocs.slopdocs.com/mcp.
 
 ## Terminology
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+- "Slopdocs" (capital S) for the product; `slopdocs` only in code, URLs and the logo.
+- "site" for one published docs site, "repo" for the GitHub repository behind it.
+- "agent" for AI tools such as Claude, Cursor or ChatGPT.
+- "subdomain" for the `name` in `name.slopdocs.com`.
 
-## Style preferences
+## Style
 
-{/* Add any project-specific style rules below */}
-
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
+- Active voice and second person ("you").
+- Short sentences, one idea each. Plain words.
+- Sentence case for headings.
+- Bold for UI elements: click **Publish**.
+- Code formatting for files, paths, commands, URLs and config keys.
+- Describe only what Slopdocs does today. Put planned features under "Not yet" in `reference/compatibility.mdx`.
 
 ## Content boundaries
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- Don't document internals of the Slopdocs worker beyond what users need (URLs, config, behavior).
+- Don't promise private repos or custom domains: they aren't supported yet.

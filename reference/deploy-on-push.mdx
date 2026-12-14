@@ -1,0 +1,33 @@
+---
+title: "Deploy on push"
+description: "Make every push to GitHub go live within seconds."
+icon: "code-branch"
+---
+
+Slopdocs caches the files from your repo for up to five minutes. A GitHub push webhook tells it to read your repo again right away.
+
+## Add the webhook
+
+<Steps>
+  <Step title="Open the webhook settings">
+    In your repo on GitHub, go to **Settings** > **Webhooks** and click **Add webhook**.
+  </Step>
+  <Step title="Fill in the form">
+    - **Payload URL**: `https://www.slopdocs.com/api/github/webhook`
+    - **Content type**: `application/json`
+    - **Which events**: **Just the push event**
+  </Step>
+  <Step title="Save">
+    Click **Add webhook**. GitHub sends a test event, and Slopdocs answers with `200`.
+  </Step>
+</Steps>
+
+One webhook refreshes every Slopdocs site built from that repo.
+
+## Without a webhook
+
+Changes still go live, just more slowly: within five minutes of your push. To refresh at once, send `POST /_refresh` to your site. See the [API](/reference/api#refresh-a-site).
+
+<Tip>
+  If a page doesn't change after a push, check the webhook's **Recent deliveries** tab on GitHub. A delivery with a `200` response means Slopdocs got it.
+</Tip>

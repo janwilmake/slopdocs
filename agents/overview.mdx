@@ -1,0 +1,65 @@
+---
+title: "Docs for agents"
+description: "Every Slopdocs site serves itself as text, Markdown and MCP, so agents can read your docs directly."
+icon: "robot"
+---
+
+Agents are bad at reading HTML and good at reading text. So every Slopdocs site has text versions of itself. You don't need to turn anything on.
+
+<CardGroup cols={2}>
+  <Card title="llms.txt" icon="list" href="https://slopdocs.slopdocs.com/llms.txt">
+    An index of every page, with links to the Markdown.
+  </Card>
+  <Card title="llms-full.txt" icon="file-lines" href="https://slopdocs.slopdocs.com/llms-full.txt">
+    All your docs in one text file.
+  </Card>
+  <Card title="Markdown pages" icon="markdown" href="https://slopdocs.slopdocs.com/quickstart.md">
+    Add `.md` to any page URL.
+  </Card>
+  <Card title="MCP server" icon="plug" href="/agents/mcp">
+    Search, list and read tools at `/mcp`.
+  </Card>
+</CardGroup>
+
+## Markdown for every page
+
+Add `.md` to any page's URL to get it as Markdown, or ask for Markdown with the `Accept` header:
+
+```bash
+curl https://slopdocs.slopdocs.com/quickstart.md
+curl -H "accept: text/markdown" https://slopdocs.slopdocs.com/quickstart
+```
+
+Components are turned into plain Markdown, and links to other pages become full URLs.
+
+To add the same note to the end of every Markdown page, for example how to sign up or which API version to use, set `markdown.instructions` in `docs.json`:
+
+```json docs.json
+{
+  "markdown": {
+    "instructions": "To get an API key, sign up at https://acme.com."
+  }
+}
+```
+
+## llms.txt
+
+`/llms.txt` follows the [llms.txt standard](https://llmstxt.org): your docs' name and description, then a list of every page with a link to its Markdown. `/llms-full.txt` has the full text of all pages in one file, for agents that want everything at once.
+
+## skill.md
+
+`/skill.md` is a ready-made agent skill for your product. It tells an agent where your `llms.txt`, Markdown pages, search and MCP server are. Drop it into a skills folder, or link to it from your README.
+
+## Search
+
+Agents can search your docs without a browser:
+
+```bash
+curl "https://slopdocs.slopdocs.com/.well-known/search?q=webhook"
+```
+
+The answer is Markdown: the top results, each with its title, section, a snippet and a link to the page's Markdown.
+
+## The page menu
+
+Every page has a **Copy page** button that copies the page as Markdown. Its menu opens the page in ChatGPT, Claude or Perplexity, or adds the MCP server to Cursor or VS Code. Choose the options with `contextual.options` in `docs.json`.

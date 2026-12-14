@@ -1,0 +1,31 @@
+---
+title: "Mintlify compatibility"
+description: "What works the same as Mintlify, and what doesn't yet."
+icon: "circle-check"
+---
+
+Slopdocs aims to render any Mintlify repo without changes. Here's where it stands.
+
+## Works
+
+- `docs.json` and `mint.json`, including tabs, anchors, dropdowns, groups, versions, languages and products.
+- Colors, logos, favicons, Google Fonts, the navbar, the footer, banners and redirects.
+- MDX pages with frontmatter, and the components on [Components](/build/components).
+- Snippets in `snippets/`, imported or with `<Snippet>`.
+- OpenAPI specs: generated endpoint pages, examples and a playground.
+- Images, videos and other files from your repo.
+- Custom `.css` and `.js` files in your repo, added to every page.
+- Font Awesome, Lucide and Tabler icons.
+- Light and dark mode.
+
+## Not yet
+
+- Private repos.
+- Custom domains: sites live at `*.slopdocs.com`.
+- Custom React components.
+- AsyncAPI specs.
+- Analytics integrations and authentication.
+
+<Note>
+  Missing something your docs need? [Open an issue](https://github.com/janwilmake/slopdocs/issues) with a link to your repo.
+</Note>

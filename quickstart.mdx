@@ -1,47 +1,69 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Publish a docs site from a GitHub repo in about two minutes."
+icon: "rocket"
 ---
-
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
 
 ## Prerequisites
 
-Before you begin, you must have:
+- A **public** GitHub repo.
+- A `docs.json` (or `mint.json`) and at least one `.mdx` page in it, either at the repo root or in `docs/`, `documentation/`, `doc/` or `apps/docs/`.
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+<Tip>
+  No docs yet? Fork [janwilmake/slopdocs](https://github.com/janwilmake/slopdocs), the repo behind this site, and edit it. It works as a starter.
+</Tip>
 
-## Get started
+## Publish your site
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Preview your repo">
+    Before you publish anything, open your repo on Slopdocs to see how it renders:
 
-    ```bash inline
-    npm install your-package
+    ```text
+    https://slopdocs.com/d/{owner}/{repo}
     ```
+
+    For example, [slopdocs.com/d/mintlify/starter](https://slopdocs.com/d/mintlify/starter).
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Pick a subdomain">
+    Go to [slopdocs.com](https://slopdocs.com), enter your repo as `owner/repo` (or paste its GitHub link) and choose a subdomain. Click **Publish**.
 
-    ```bash inline
-    your-cli init
-    ```
+    Your site is now live at `https://{subdomain}.slopdocs.com`.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Deploy on every push">
+    In your repo on GitHub, open **Settings** > **Webhooks** > **Add webhook** and set:
 
-    ```bash inline
-    your-cli start
+    | Field | Value |
+    | --- | --- |
+    | Payload URL | `https://www.slopdocs.com/api/github/webhook` |
+    | Content type | `application/json` |
+    | Events | Just the `push` event |
+
+    From now on, every push is live within seconds. See [Deploy on push](/reference/deploy-on-push).
+  </Step>
+  <Step title="Connect your agent">
+    Your site has an MCP server at `/mcp`. Add it to Claude Code:
+
+    ```bash
+    claude mcp add --transport http my-docs https://{subdomain}.slopdocs.com/mcp
     ```
+
+    See [MCP server](/agents/mcp) for Cursor, Claude Desktop and others.
   </Step>
 </Steps>
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Publish from the command line
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+You can also create a site with one request:
+
+```bash
+curl -X POST https://www.slopdocs.com/api/sites \
+  -H "content-type: application/json" \
+  -d '{"repo":"acme/docs","subdomain":"acme"}'
+```
+
+See the [API reference](/reference/api) for the response.
+
+<Check>
+  Stuck? [Open an issue](https://github.com/janwilmake/slopdocs/issues) on GitHub.
 </Check>

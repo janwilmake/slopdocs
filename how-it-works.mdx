@@ -1,0 +1,42 @@
+---
+title: "How it works"
+description: "What happens between a git push and a live page."
+icon: "gears"
+---
+
+Slopdocs has no build step. It reads your repo straight from GitHub, renders pages when they're requested and caches the result.
+
+<Steps>
+  <Step title="Find your docs">
+    When you publish a site, Slopdocs looks for `docs.json` or `mint.json` in the repo root, then in `docs/`, `documentation/`, `doc/` and `apps/docs/`. The first folder with one becomes the docs root.
+  </Step>
+  <Step title="Read the config">
+    Slopdocs reads `docs.json` and builds the navigation: tabs, anchors, dropdowns, groups and pages. OpenAPI specs in the config become endpoint pages.
+  </Step>
+  <Step title="Render on request">
+    When someone opens a page, Slopdocs fetches the `.mdx` file, renders its components to HTML and serves it in your theme. The result is cached per file version.
+  </Step>
+  <Step title="Index for search">
+    In the background, every page is indexed for full-text search. The same index powers the search box, the `/.well-known/search` endpoint and the MCP search tool.
+  </Step>
+  <Step title="Refresh on push">
+    Source files are cached for up to five minutes. The push webhook clears the cache at once, so changes show up in seconds.
+  </Step>
+</Steps>
+
+## Where everything runs
+
+Each site is served by a Cloudflare Worker with a Durable Object that keeps the site list, the cached sources and the search index in SQLite. Images and other files in your repo are served from GitHub through Cloudflare's cache.
+
+## URLs a site serves
+
+| Path | What you get |
+| --- | --- |
+| `/{page}` | The page as HTML |
+| `/{page}.md` | The page as Markdown |
+| `/llms.txt` | An index of every page |
+| `/llms-full.txt` | Every page in one text file |
+| `/skill.md` | An agent skill for your docs |
+| `/mcp` | The MCP server |
+| `/.well-known/search?q=` | Search results as Markdown |
+| `/sitemap.xml` | A sitemap for search engines |
