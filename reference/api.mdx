@@ -1,0 +1,97 @@
+---
+title: "API"
+description: "Create sites and refresh them over HTTP."
+icon: "terminal"
+---
+
+The Slopdocs API is small and needs no key. It runs at `https://www.slopdocs.com`.
+
+## Create a site
+
+<ParamField path="POST /api/sites" type="endpoint">
+  Publishes a repo at a subdomain. Send JSON, or a form post as the [slopdocs.com](https://slopdocs.com) form does.
+</ParamField>
+
+<ParamField body="repo" type="string" required>
+  The repo as `owner/repo`, or a GitHub URL. A URL like `github.com/owner/repo/tree/branch/folder` also sets the branch and the folder.
+</ParamField>
+
+<ParamField body="subdomain" type="string">
+  Letters, digits and hyphens, up to 40 characters. Defaults to the repo's name.
+</ParamField>
+
+<ParamField body="dir" type="string">
+  The folder with `docs.json`. Found for you if you leave it out.
+</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://www.slopdocs.com/api/sites \
+  -H "content-type: application/json" \
+  -d '{"repo":"acme/docs","subdomain":"acme"}'
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "url": "https://acme.slopdocs.com",
+  "preview": "https://www.slopdocs.com/d/acme/docs",
+  "repo": "acme/docs",
+  "dir": "docs",
+  "branchPreviews": "https://{branch}--acme.slopdocs.com",
+  "webhook": "https://www.slopdocs.com/api/github/webhook",
+  "mcp": "https://acme.slopdocs.com/mcp"
+}
+```
+</ResponseExample>
+
+A subdomain belongs to the first repo that claims it. Publishing the same repo again with the same subdomain updates it. If the subdomain belongs to another repo, you get a `400` with an `error` message.
+
+Reserved subdomains: `www`, `login`, `docs`, `api`, `app`, `mail`, `admin`, `dashboard` and `preview`.
+
+## Preview a repo
+
+```text
+GET https://www.slopdocs.com/d/{owner}/{repo}
+```
+
+Renders any public repo with docs, without creating a site.
+
+## Get a preview URL
+
+```text
+GET https://www.slopdocs.com/api/preview?repo={owner}/{repo}&branch={branch}
+```
+
+Returns the preview URLs of a branch. See [Branch previews](/reference/previews).
+
+```json
+{
+  "repo": "acme/docs",
+  "branch": "fix/typo",
+  "url": "https://fix-typo--acme.slopdocs.com",
+  "urls": ["https://fix-typo--acme.slopdocs.com"],
+  "path": "https://www.slopdocs.com/d/acme/docs@fix%2Ftypo"
+}
+```
+
+`url` is the first site's preview, or `path` if the repo has no site.
+
+## Refresh a site
+
+<ParamField path="POST /_refresh" type="endpoint">
+  Sent to a site, such as `https://acme.slopdocs.com/_refresh`. Clears its cache, so the next request reads your repo again.
+</ParamField>
+
+```bash
+curl -X POST https://acme.slopdocs.com/_refresh
+```
+
+## Check a site
+
+```text
+GET https://{subdomain}.slopdocs.com/_status
+```
+
+Returns the repo, the docs folder, the number of pages and how far search indexing has got.

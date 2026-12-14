@@ -1,0 +1,51 @@
+---
+title: "OpenAPI reference"
+description: "Turn an OpenAPI spec into API reference pages with a playground."
+icon: "code"
+---
+
+Slopdocs turns OpenAPI specs (JSON or YAML) into endpoint pages, the same way Mintlify does.
+
+## Generate pages from a spec
+
+Point a navigation group at a spec, and Slopdocs adds a page for every endpoint in it:
+
+```json docs.json
+{
+  "navigation": {
+    "pages": [
+      {
+        "group": "API reference",
+        "openapi": "openapi.yaml"
+      }
+    ]
+  }
+}
+```
+
+The path is relative to your docs root. You can also set `openapi` at the top level of `docs.json`.
+
+## Write one endpoint page
+
+To write a page for one endpoint yourself, name it in the frontmatter as `METHOD /path`:
+
+```mdx api/create-site.mdx
+---
+title: "Create a site"
+openapi: "POST /api/sites"
+---
+
+Any MDX you write here shows above the generated reference.
+```
+
+## What an endpoint page shows
+
+- The method, path and description.
+- Parameters, headers and the request body, with types and whether they're required.
+- Responses, with their schemas.
+- Request examples in several languages, built from the spec.
+- A playground to send a real request from the page.
+
+<Note>
+  The playground only sends requests to the servers listed in your spec. To turn it off, set `"api": { "playground": { "display": "none" } }` in `docs.json`.
+</Note>

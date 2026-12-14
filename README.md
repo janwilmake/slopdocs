@@ -1,55 +1,58 @@
-# Mintlify Starter Kit
+<p align="center">
+  <a href="https://slopdocs.com"><img src="logo/light.svg" alt="Slopdocs" height="64"></a>
+</p>
 
-Use the starter kit to get your docs deployed and ready to customize.
+<p align="center"><b>Docs for people and their agents.</b><br>
+Push MDX to GitHub, get a fast docs site with search, <code>llms.txt</code>, Markdown pages and an MCP server.</p>
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+<p align="center">
+  <a href="https://slopdocs.com">slopdocs.com</a> ·
+  <a href="https://slopdocs.slopdocs.com">Docs</a> ·
+  <a href="https://slopdocs.slopdocs.com/llms.txt">llms.txt</a>
+</p>
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+---
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+This repo holds the documentation for [Slopdocs](https://slopdocs.com), and it is published with Slopdocs itself at **[slopdocs.slopdocs.com](https://slopdocs.slopdocs.com)**.
 
-## AI-assisted writing
+It's also a starter: fork it, edit the pages, and publish your fork at [slopdocs.com](https://slopdocs.com).
 
-Set up your AI coding tool to work with Mintlify:
+## What's in here
+
+| Path | What it is |
+| --- | --- |
+| `docs.json` | Site config: name, colors, logo and navigation (Mintlify format) |
+| `*.mdx`, `build/`, `agents/`, `reference/` | The pages |
+| `logo/`, `favicon.svg` | The Slopdocs logo, for light and dark backgrounds |
+| `AGENTS.md` | Writing guidelines for AI agents editing these docs |
+
+## Edit the docs
+
+1. Edit or add an `.mdx` page.
+2. Add new pages to `navigation` in `docs.json`.
+3. Push to `main`. A push webhook makes the change live within seconds.
+
+Every branch gets a preview at `https://{branch}--slopdocs.slopdocs.com`, and the `Docs preview` workflow comments the link on each pull request.
+
+## Publish your own docs
 
 ```bash
-npx skills add https://mintlify.com/docs
+curl -X POST https://www.slopdocs.com/api/sites \
+  -H "content-type: application/json" \
+  -d '{"repo":"you/your-docs","subdomain":"you"}'
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+Then read the [Quickstart](https://slopdocs.slopdocs.com/quickstart).
 
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
+## The logo
 
-## Development
+The mark is a docs page melting into drips, with an amber dog-ear and droplet. The files are in `logo/` (with the wordmark) and `favicon.svg` (the mark alone, which adapts to dark mode). The colors are:
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+| Color | Hex |
+| --- | --- |
+| Heron blue | `#2F5A73` |
+| Reed amber | `#D08A12` |
+| Paper | `#F6F4EE` |
+| Ink | `#172026` |
 
-```
-npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+The wordmark is set in [Fraunces](https://fonts.google.com/specimen/Fraunces) SemiBold, converted to outlines.

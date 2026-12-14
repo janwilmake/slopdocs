@@ -1,0 +1,76 @@
+---
+title: "MCP server"
+description: "Connect Claude, Cursor or any MCP client to a Slopdocs site."
+icon: "plug"
+---
+
+Every Slopdocs site runs an [MCP](https://modelcontextprotocol.io) server at `/mcp`. It uses the Streamable HTTP transport and needs no login.
+
+```text
+https://{subdomain}.slopdocs.com/mcp
+```
+
+## Connect a client
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http acme-docs https://acme.slopdocs.com/mcp
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    Add this to `.cursor/mcp.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "acme-docs": { "url": "https://acme.slopdocs.com/mcp" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Claude">
+    In Claude, open **Settings** > **Connectors** > **Add custom connector** and paste the `/mcp` URL.
+  </Tab>
+  <Tab title="VS Code">
+    Add this to `.vscode/mcp.json`:
+
+    ```json
+    {
+      "servers": {
+        "acme-docs": { "type": "http", "url": "https://acme.slopdocs.com/mcp" }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Clients that support discovery can find the server at `/.well-known/mcp.json`.
+
+## Tools
+
+The tool names use your docs' `name` from `docs.json`. For a site called "Acme", the search tool is `search_acme`.
+
+<ResponseField name="search_{name}" type="tool">
+  Searches the docs. Takes a `query` and returns the best matches, each with its title, path, URL and a snippet.
+</ResponseField>
+
+<ResponseField name="read_page" type="tool">
+  Reads one page as Markdown. Takes a `path`, such as `quickstart`, from search results or `list_pages`.
+</ResponseField>
+
+<ResponseField name="list_pages" type="tool">
+  Lists every page with its title and description.
+</ResponseField>
+
+## Resources
+
+The server also offers two resources: `llms.txt` and `skill.md`.
+
+## Try it
+
+Connect this site's MCP server, then ask your agent a question about Slopdocs:
+
+```bash
+claude mcp add --transport http slopdocs https://slopdocs.slopdocs.com/mcp
+```

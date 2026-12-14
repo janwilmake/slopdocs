@@ -1,0 +1,112 @@
+---
+title: "Components"
+description: "The MDX components Slopdocs renders, with live examples."
+icon: "shapes"
+---
+
+Slopdocs renders Mintlify's MDX components. Everything on this page is live: view the [source of this page](https://github.com/janwilmake/slopdocs/blob/main/build/components.mdx) to copy any example.
+
+## Callouts
+
+<Note>A note gives extra context.</Note>
+<Tip>A tip suggests a better way.</Tip>
+<Info>Info points out something useful.</Info>
+<Warning>A warning flags something that can go wrong.</Warning>
+<Check>A check confirms that something worked.</Check>
+
+```mdx
+<Note>A note gives extra context.</Note>
+<Warning>A warning flags something that can go wrong.</Warning>
+```
+
+## Cards
+
+<CardGroup cols={2}>
+  <Card title="A card" icon="star" href="/quickstart">
+    Cards link to pages or other sites.
+  </Card>
+  <Card title="Another card" icon="bolt">
+    Put them in a `CardGroup` to make a grid.
+  </Card>
+</CardGroup>
+
+## Steps
+
+<Steps>
+  <Step title="Write">Add a page to your repo.</Step>
+  <Step title="Push">Push it to GitHub.</Step>
+  <Step title="Done">It's live.</Step>
+</Steps>
+
+## Tabs
+
+<Tabs>
+  <Tab title="npm">
+    ```bash
+    npm install acme
+    ```
+  </Tab>
+  <Tab title="pnpm">
+    ```bash
+    pnpm add acme
+    ```
+  </Tab>
+</Tabs>
+
+## Code groups
+
+<CodeGroup>
+```js fetch.js
+const res = await fetch("https://acme.slopdocs.com/llms.txt");
+```
+
+```python fetch.py
+import requests
+res = requests.get("https://acme.slopdocs.com/llms.txt")
+```
+</CodeGroup>
+
+## Accordions
+
+<AccordionGroup>
+  <Accordion title="Can I use components inside an accordion?">
+    Yes. Callouts, code blocks and lists all work inside.
+  </Accordion>
+  <Accordion title="Can I open one by default?">
+    Add `defaultOpen` to the accordion.
+  </Accordion>
+</AccordionGroup>
+
+## Fields
+
+<ParamField path="repo" type="string" required>
+  The GitHub repo, as `owner/repo`.
+</ParamField>
+
+<ResponseField name="url" type="string">
+  The address of the new site.
+</ResponseField>
+
+## File trees
+
+<Tree>
+  <Tree.Folder name="docs" defaultOpen>
+    <Tree.File name="docs.json" />
+    <Tree.File name="index.mdx" />
+    <Tree.Folder name="guides">
+      <Tree.File name="setup.mdx" />
+    </Tree.Folder>
+  </Tree.Folder>
+</Tree>
+
+## Everything else
+
+These also work: `Badge`, `Banner`, `Color`, `Columns`, `Expandable`, `Frame`, `Icon`, `Latex`, `Panel`, `Prompt`, `RequestExample`, `ResponseExample`, `Snippet`, `Tooltip`, `Update` and `Visibility`.
+
+Reusable content goes in the `snippets/` folder. Import it like in Mintlify:
+
+```mdx
+import Intro from "/snippets/intro.mdx";
+
+<Intro />
+```

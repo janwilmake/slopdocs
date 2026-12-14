@@ -2,53 +2,89 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Slopdocs",
+  "description": "Docs for people and their agents: push MDX to GitHub, get a fast docs site with search, llms.txt and an MCP server.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#2F5A73",
+    "light": "#6FA3C2",
+    "dark": "#24485C"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Fraunces"
+    }
   },
   "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://slopdocs.com"
+  },
+  "banner": {
+    "content": "Slopdocs is an early test. Public repos only, for now.",
+    "dismissible": true
+  },
   "navigation": {
     "pages": [
       {
-        "group": "Getting Started",
+        "group": "Get started",
         "pages": [
           "index",
-          "quickstart"
+          "quickstart",
+          "how-it-works"
+        ]
+      },
+      {
+        "group": "Build your docs",
+        "pages": [
+          "build/configuration",
+          "build/components",
+          "build/openapi"
+        ]
+      },
+      {
+        "group": "For agents",
+        "pages": [
+          "agents/overview",
+          "agents/mcp"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/api",
+          "reference/deploy-on-push",
+          "reference/previews",
+          "reference/compatibility"
         ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "slopdocs.com",
+          "href": "https://slopdocs.com",
+          "icon": "house"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "GitHub",
+          "href": "https://github.com/janwilmake/slopdocs",
+          "icon": "github"
         }
       ]
     }
   },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "label": "llms.txt",
+        "href": "https://slopdocs.slopdocs.com/llms.txt"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Publish your docs",
+      "href": "https://slopdocs.com"
     }
   },
   "contextual": {
@@ -63,11 +99,13 @@
       "vscode"
     ]
   },
+  "search": {
+    "prompt": "Search the Slopdocs docs..."
+  },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/janwilmake/slopdocs",
+      "x": "https://x.com/janwilmake"
     }
   }
 }

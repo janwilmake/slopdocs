@@ -1,0 +1,108 @@
+---
+title: "Configuration"
+description: "The docs.json settings Slopdocs reads."
+icon: "sliders"
+---
+
+Slopdocs reads the same `docs.json` as Mintlify. If your repo has an older `mint.json`, that works too. Settings Slopdocs doesn't know are ignored, so you can keep one config for both.
+
+## A minimal config
+
+```json docs.json
+{
+  "name": "Acme",
+  "colors": { "primary": "#2F5A73" },
+  "navigation": {
+    "pages": [
+      { "group": "Get started", "pages": ["index", "quickstart"] }
+    ]
+  }
+}
+```
+
+Each entry in `pages` is a path to an `.mdx` file without its extension. `quickstart` reads `quickstart.mdx`, and `guides/setup` reads `guides/setup.mdx`.
+
+## Supported settings
+
+<ResponseField name="name" type="string" required>
+  Your product's name. Used in the page titles, `llms.txt`, `skill.md` and the MCP server's name.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  A sentence about your product. Shown in `llms.txt` and `skill.md`.
+</ResponseField>
+
+<ResponseField name="colors" type="object">
+  `primary` sets links, buttons and highlights. `light` is used in dark mode.
+</ResponseField>
+
+<ResponseField name="logo" type="string | object">
+  One image, or `{ "light": "...", "dark": "...", "href": "..." }`. Without a logo, the site shows `name`.
+</ResponseField>
+
+<ResponseField name="favicon" type="string">
+  Path to the favicon in your repo.
+</ResponseField>
+
+<ResponseField name="fonts" type="object">
+  Any Google Font: `family` for everything, or `heading.family` and `body.family` separately.
+</ResponseField>
+
+<ResponseField name="navigation" type="object">
+  Groups and pages, plus `tabs`, `anchors`, `dropdowns`, `versions`, `languages` and `products`. `global.anchors` adds links above the sidebar.
+</ResponseField>
+
+<ResponseField name="navbar" type="object">
+  `links` for text links and `primary` for the button in the top bar.
+</ResponseField>
+
+<ResponseField name="footer" type="object">
+  `socials` (for example `github` or `x`) and `links`.
+</ResponseField>
+
+<ResponseField name="banner" type="object">
+  A strip at the top of every page: `content` (Markdown), `type` (`info`, `warning` or `critical`) and `dismissible`.
+</ResponseField>
+
+<ResponseField name="redirects" type="array">
+  `{ "source": "/old", "destination": "/new" }` entries. Redirects are permanent (308) unless you set `"permanent": false`.
+</ResponseField>
+
+<ResponseField name="openapi" type="string | array">
+  One or more OpenAPI specs. See [OpenAPI reference](/build/openapi).
+</ResponseField>
+
+<ResponseField name="contextual" type="object">
+  `options` for the page menu: `copy`, `view`, `chatgpt`, `claude`, `perplexity`, `mcp`, `cursor` and `vscode`.
+</ResponseField>
+
+<ResponseField name="search" type="object">
+  `prompt` sets the placeholder in the search box.
+</ResponseField>
+
+<ResponseField name="appearance" type="object">
+  `default` (`light`, `dark` or `system`) and `strict` to hide the theme switch.
+</ResponseField>
+
+<ResponseField name="markdown" type="object">
+  `instructions` is text added to the end of every `.md` page. Use it to tell agents how to use your product.
+</ResponseField>
+
+<ResponseField name="errors" type="object">
+  `404.title` and `404.description` customize the page-not-found message.
+</ResponseField>
+
+## Page frontmatter
+
+Every `.mdx` page can start with YAML frontmatter:
+
+```mdx quickstart.mdx
+---
+title: "Quickstart"
+description: "Get going in two minutes."
+sidebarTitle: "Start"
+icon: "rocket"
+---
+```
+
+Set `hidden: true` to keep a page out of the sidebar, and `noindex: true` to keep it out of search engines.
