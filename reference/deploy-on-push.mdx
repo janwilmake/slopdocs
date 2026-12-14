@@ -15,14 +15,14 @@ Slopdocs caches the files from your repo for up to five minutes. A GitHub push w
   <Step title="Fill in the form">
     - **Payload URL**: `https://www.slopdocs.com/api/github/webhook`
     - **Content type**: `application/json`
-    - **Which events**: **Just the push event**
+    - **Which events**: **Let me select individual events**, then tick **Pushes** and **Branch or tag deletion**
   </Step>
   <Step title="Save">
     Click **Add webhook**. GitHub sends a test event, and Slopdocs answers with `200`.
   </Step>
 </Steps>
 
-One webhook refreshes every Slopdocs site built from that repo.
+One webhook refreshes every Slopdocs site built from that repo. A push to another branch refreshes that branch's [preview](/reference/previews).
 
 ## Without a webhook
 

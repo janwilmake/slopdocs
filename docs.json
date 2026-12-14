@@ -10,7 +10,9 @@
     "dark": "#24485C"
   },
   "fonts": {
-    "heading": { "family": "Fraunces" }
+    "heading": {
+      "family": "Fraunces"
+    }
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -26,31 +28,58 @@
     "pages": [
       {
         "group": "Get started",
-        "pages": ["index", "quickstart", "how-it-works"]
+        "pages": [
+          "index",
+          "quickstart",
+          "how-it-works"
+        ]
       },
       {
         "group": "Build your docs",
-        "pages": ["build/configuration", "build/components", "build/openapi"]
+        "pages": [
+          "build/configuration",
+          "build/components",
+          "build/openapi"
+        ]
       },
       {
         "group": "For agents",
-        "pages": ["agents/overview", "agents/mcp"]
+        "pages": [
+          "agents/overview",
+          "agents/mcp"
+        ]
       },
       {
         "group": "Reference",
-        "pages": ["reference/api", "reference/deploy-on-push", "reference/compatibility"]
+        "pages": [
+          "reference/api",
+          "reference/deploy-on-push",
+          "reference/previews",
+          "reference/compatibility"
+        ]
       }
     ],
     "global": {
       "anchors": [
-        { "anchor": "slopdocs.com", "href": "https://slopdocs.com", "icon": "house" },
-        { "anchor": "GitHub", "href": "https://github.com/janwilmake/slopdocs", "icon": "github" }
+        {
+          "anchor": "slopdocs.com",
+          "href": "https://slopdocs.com",
+          "icon": "house"
+        },
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/janwilmake/slopdocs",
+          "icon": "github"
+        }
       ]
     }
   },
   "navbar": {
     "links": [
-      { "label": "llms.txt", "href": "https://slopdocs.slopdocs.com/llms.txt" }
+      {
+        "label": "llms.txt",
+        "href": "https://slopdocs.slopdocs.com/llms.txt"
+      }
     ],
     "primary": {
       "type": "button",
@@ -59,7 +88,16 @@
     }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "search": {
     "prompt": "Search the Slopdocs docs..."

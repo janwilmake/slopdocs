@@ -37,9 +37,9 @@ icon: "rocket"
     | --- | --- |
     | Payload URL | `https://www.slopdocs.com/api/github/webhook` |
     | Content type | `application/json` |
-    | Events | Just the `push` event |
+    | Events | **Pushes** and **Branch or tag deletion** |
 
-    From now on, every push is live within seconds. See [Deploy on push](/reference/deploy-on-push).
+    From now on, every push to your default branch is live within seconds, and every other branch gets a [preview](/reference/previews).
   </Step>
   <Step title="Connect your agent">
     Your site has an MCP server at `/mcp`. Add it to Claude Code:

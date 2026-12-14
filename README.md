@@ -32,7 +32,7 @@ It's also a starter: fork it, edit the pages, and publish your fork at [slopdocs
 2. Add new pages to `navigation` in `docs.json`.
 3. Push to `main`. A push webhook makes the change live within seconds.
 
-To check a change before you merge it, open your branch or fork at `https://slopdocs.com/d/{owner}/{repo}`.
+Every branch gets a preview at `https://{branch}--slopdocs.slopdocs.com`, and the `Docs preview` workflow comments the link on each pull request.
 
 ## Publish your own docs
 

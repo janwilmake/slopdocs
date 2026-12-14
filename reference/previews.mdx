@@ -1,0 +1,84 @@
+---
+title: "Branch previews"
+description: "See every branch of your docs before you merge it."
+icon: "eye"
+---
+
+Every branch of your repo gets its own preview, so you can check a change before it goes live. There's nothing to set up.
+
+## Preview URLs
+
+For a site at `acme.slopdocs.com`, a branch is served at:
+
+```text
+https://{branch}--acme.slopdocs.com
+```
+
+The branch name is lowercased, and anything that isn't a letter or digit becomes a hyphen. So branch `fix/Typo` is at `https://fix-typo--acme.slopdocs.com`.
+
+You can also preview a branch of any public repo, even one without a Slopdocs site yet:
+
+```text
+https://slopdocs.com/d/{owner}/{repo}@{branch}
+```
+
+Write a `/` in the branch name as `%2F`, for example `/d/acme/docs@feature%2Fnew-page`.
+
+## What a preview shows
+
+- A banner with the branch name, a link to the branch on GitHub and a link to the same page on your live site.
+- Everything a live site has: search, `llms.txt`, Markdown pages and the MCP server, all built from the branch.
+- A `noindex` tag, so search engines don't show previews.
+
+With the [push webhook](/reference/deploy-on-push) set up, a push to a branch refreshes only that branch's preview, and deleting a branch on GitHub removes its preview. For the delete to reach Slopdocs, also tick **Branch or tag deletion** in the webhook's events.
+
+## Comment the preview on pull requests
+
+Add this workflow to your repo as `.github/workflows/slopdocs-preview.yml`. On every pull request, it posts a comment with the preview link:
+
+```yaml .github/workflows/slopdocs-preview.yml
+name: Docs preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the preview URL
+        id: preview
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          url=$(curl -sfG https://www.slopdocs.com/api/preview \
+            --data-urlencode "repo=$REPO" \
+            --data-urlencode "branch=$BRANCH" | jq -r .url)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the pull request
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        with:
+          script: |
+            const marker = "<!-- slopdocs-preview -->";
+            const branch = context.payload.pull_request.head.ref;
+            const body = `${marker}\n**Docs preview:** ${process.env.PREVIEW_URL}\n\nIt updates on every push to \`${branch}\`.`;
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
+            const old = comments.find((c) => c.body && c.body.includes(marker));
+            if (old) await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+```
+
+The comment is updated, not repeated, on later pushes. Pull requests from forks are skipped, because their branches aren't in your repo.
+
+<Tip>
+  The workflow gets its link from `GET https://www.slopdocs.com/api/preview?repo={owner}/{repo}&branch={branch}`. See the [API](/reference/api#get-a-preview-url).
+</Tip>

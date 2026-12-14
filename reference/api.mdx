@@ -39,6 +39,7 @@ curl -X POST https://www.slopdocs.com/api/sites \
   "preview": "https://www.slopdocs.com/d/acme/docs",
   "repo": "acme/docs",
   "dir": "docs",
+  "branchPreviews": "https://{branch}--acme.slopdocs.com",
   "webhook": "https://www.slopdocs.com/api/github/webhook",
   "mcp": "https://acme.slopdocs.com/mcp"
 }
@@ -56,6 +57,26 @@ GET https://www.slopdocs.com/d/{owner}/{repo}
 ```
 
 Renders any public repo with docs, without creating a site.
+
+## Get a preview URL
+
+```text
+GET https://www.slopdocs.com/api/preview?repo={owner}/{repo}&branch={branch}
+```
+
+Returns the preview URLs of a branch. See [Branch previews](/reference/previews).
+
+```json
+{
+  "repo": "acme/docs",
+  "branch": "fix/typo",
+  "url": "https://fix-typo--acme.slopdocs.com",
+  "urls": ["https://fix-typo--acme.slopdocs.com"],
+  "path": "https://www.slopdocs.com/d/acme/docs@fix%2Ftypo"
+}
+```
+
+`url` is the first site's preview, or `path` if the repo has no site.
 
 ## Refresh a site
 

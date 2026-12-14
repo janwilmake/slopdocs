@@ -1,0 +1,41 @@
+# Comments a Slopdocs preview link on every pull request.
+# Copy this file to .github/workflows/ in any repo published on Slopdocs.
+name: Docs preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  preview:
+    # Branches from forks aren't in this repo, so Slopdocs can't preview them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the preview URL
+        id: preview
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          url=$(curl -sfG https://www.slopdocs.com/api/preview \
+            --data-urlencode "repo=$REPO" \
+            --data-urlencode "branch=$BRANCH" | jq -r .url)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the pull request
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        with:
+          script: |
+            const marker = "<!-- slopdocs-preview -->";
+            const branch = context.payload.pull_request.head.ref;
+            const body = `${marker}\n**Docs preview:** ${process.env.PREVIEW_URL}\n\nIt updates on every push to \`${branch}\`.`;
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
+            const old = comments.find((c) => c.body && c.body.includes(marker));
+            if (old) await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
